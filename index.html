@@ -339,13 +339,30 @@ color:var(--terra);line-height:1.1;flex:none}
 .benefit-list{grid-template-columns:1fr}
 }
 
-/* ---------- 語言切換 ---------- */
-.lang-select{appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);
-background-color:var(--card);border-radius:999px;min-height:44px;padding:8px 32px 8px 16px;
-font-size:14.5px;font-weight:700;color:var(--ink);cursor:pointer;
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2398401f' stroke-width='2'/%3E%3C/svg%3E");
-background-repeat:no-repeat;background-position:right 13px center}
-.lang-select:hover{border-color:var(--terra)}
+/* ---------- 語言切換：地球 icon 按鈕＋選單 ---------- */
+.lang-wrap{position:relative;flex:none}
+.lang-btn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);
+background:var(--card);border-radius:999px;min-height:44px;min-width:44px;
+padding:8px 14px;font-size:14.5px;font-weight:700;color:var(--ink)}
+.lang-btn:hover{border-color:var(--terra)}
+.lang-btn svg{display:block;flex:none}
+.lang-globe{color:var(--terra)}
+.lang-chev{color:var(--muted);transition:transform .18s}
+.lang-btn[aria-expanded="true"] .lang-chev{transform:rotate(180deg)}
+.lang-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:70;
+min-width:198px;max-width:calc(100vw - 32px);background:var(--card);
+border:1px solid var(--line);border-radius:14px;padding:6px;
+box-shadow:0 18px 40px var(--shadow)}
+.lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:18px;
+width:100%;min-height:48px;padding:10px 14px;border:0;background:none;
+border-radius:9px;font-size:15.5px;font-weight:500;text-align:left;color:var(--ink)}
+.lang-menu button:hover,.lang-menu button:focus-visible{background:var(--bg2)}
+.lang-menu button.on{font-weight:900;color:var(--terra)}
+.lang-check{opacity:0;font-weight:900}
+.lang-menu button.on .lang-check{opacity:1}
+@media(max-width:1120px){
+.lang-menu{left:0;right:auto}
+}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;
 clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:1240px){
@@ -354,7 +371,7 @@ clip:rect(0 0 0 0);white-space:nowrap}
 .nav .btn{padding:10px 18px}
 }
 @media(max-width:640px){
-.lang-select{padding:8px 28px 8px 12px;font-size:14px;max-width:126px}
+.lang-btn{padding:8px 12px;font-size:14px}
 .theme-btn{padding:8px 12px}
 }
 /* 非繁中：字距收窄，長字串唔會逼爆 */
@@ -384,13 +401,20 @@ html:not([lang="zh-Hant"]) .steps li+li::before{width:16px;flex:none}
 <a href="#story" data-nav="story">品牌故事</a>
 <a href="#faq" data-nav="faq">常見問題</a>
 </nav>
-<label class="lang-wrap"><span class="visually-hidden">選擇語言</span><select class="lang-select" id="langSelect">
-<option value="zh-Hant">繁體中文</option>
-<option value="en">English</option>
-<option value="ja">日本語</option>
-<option value="ko">한국어</option>
-<option value="es">Español</option>
-</select></label>
+<div class="lang-wrap" id="langWrap">
+<button class="lang-btn" id="langBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" aria-label="切換語言（目前：繁體中文）">
+<svg class="lang-globe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3Z"/></svg>
+<span id="langShort" aria-hidden="true">繁</span>
+<svg class="lang-chev" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4"/></svg>
+</button>
+<div class="lang-menu" id="langMenu" role="menu" aria-label="選擇語言" hidden>
+<button type="button" role="menuitemradio" aria-checked="true" class="on" data-lang="zh-Hant" lang="zh-Hant"><span>繁體中文</span><span class="lang-check" aria-hidden="true">✓</span></button>
+<button type="button" role="menuitemradio" aria-checked="false" data-lang="en" lang="en"><span>English</span><span class="lang-check" aria-hidden="true">✓</span></button>
+<button type="button" role="menuitemradio" aria-checked="false" data-lang="ja" lang="ja"><span>日本語</span><span class="lang-check" aria-hidden="true">✓</span></button>
+<button type="button" role="menuitemradio" aria-checked="false" data-lang="ko" lang="ko"><span>한국어</span><span class="lang-check" aria-hidden="true">✓</span></button>
+<button type="button" role="menuitemradio" aria-checked="false" data-lang="es" lang="es"><span>Español</span><span class="lang-check" aria-hidden="true">✓</span></button>
+</div>
+</div>
 <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">
 <span aria-hidden="true" id="themeIcon">☾</span><span id="themeLabel">深色</span>
 </button>
@@ -1223,7 +1247,7 @@ ideaTeeTitle:1,ideaTeeDesc:1,editorTitle:1,editorSub:1,previewCaption:1,
 summaryCaption:1,summaryList:1,previewStage:1,summaryStage:1,detailNo:1,
 detailSeries:1,detailTitle:1,detailCopy:1,detailRows:1,detailArt:1,
 confirmTitle:1,confirmMsg:1,confirmYes:1,themeLabel:1,themeIcon:1,
-boxError:1,boxCounter:1};
+boxError:1,boxCounter:1,langShort:1};
 function inDynamic(node){
 var el=node.nodeType===1?node:node.parentNode;
 while(el&&el!==document.body){
@@ -1247,13 +1271,31 @@ textNodes.push({node:node,orig:trimmed,lead:lead,trail:trail});
 })();
 var attrNodes=[];
 $all("[aria-label],[alt]").forEach(function(el){
-if(el.id==="menuBtn"||inDynamic(el))return;
+if(el.id==="menuBtn"||el.id==="langBtn"||inDynamic(el))return;
 ["aria-label","alt"].forEach(function(name){
 var v=el.getAttribute(name);
 if(v&&v.trim())attrNodes.push({el:el,name:name,orig:v.trim()});
 });
 });
-var langSelect=$("#langSelect");
+var langWrap=$("#langWrap"),langBtn=$("#langBtn"),langMenu=$("#langMenu"),langShort=$("#langShort");
+var langItems=$all("#langMenu [data-lang]");
+var LANG_SHORT={"zh-Hant":"繁","en":"EN","ja":"日","ko":"한","es":"ES"};
+var LANG_ARIA={"zh-Hant":"切換語言（目前：繁體中文）","en":"Change language (current: English)",
+"ja":"言語を切り替える（現在：日本語）","ko":"언어 변경 (현재: 한국어)",
+"es":"Cambiar idioma (actual: Español)"};
+function updateLangControl(code){
+langShort.textContent=LANG_SHORT[code];
+langBtn.setAttribute("aria-label",LANG_ARIA[code]);
+langItems.forEach(function(item){
+var on=item.getAttribute("data-lang")===code;
+item.classList.toggle("on",on);
+item.setAttribute("aria-checked",on?"true":"false");
+});
+}
+function setLangMenu(open){
+langMenu.hidden=!open;
+langBtn.setAttribute("aria-expanded",open?"true":"false");
+}
 function applyLanguage(code,save){
 if(LANG_CODES.indexOf(code)<0)code="zh-Hant";
 lang=code;
@@ -1269,7 +1311,7 @@ attrNodes.forEach(function(item){
 var translated=code==="zh-Hant"?item.orig:(I18N[code][item.orig]||item.orig);
 item.el.setAttribute(item.name,translated);
 });
-langSelect.value=code;
+updateLangControl(code);
 renderIdea(currentIdea);
 updateThemeLabel();
 menuBtn.setAttribute("aria-label",
@@ -1283,7 +1325,27 @@ if(detailModal.classList.contains("open")&&detailId)fillDetail(detailId);
 if(confirmModal.classList.contains("open"))relabelConfirm();
 if(save){try{localStorage.setItem("kawato-lang",code);}catch(e){}}
 }
-langSelect.addEventListener("change",function(){applyLanguage(langSelect.value,true);});
+langBtn.addEventListener("click",function(){setLangMenu(langMenu.hidden);});
+langItems.forEach(function(item){
+item.addEventListener("click",function(){
+setLangMenu(false);
+applyLanguage(item.getAttribute("data-lang"),true);
+langBtn.focus();
+});
+});
+document.addEventListener("click",function(e){
+if(!langMenu.hidden&&!langWrap.contains(e.target))setLangMenu(false);
+});
+document.addEventListener("keydown",function(e){
+if(langMenu.hidden)return;
+if(e.key==="Escape"){setLangMenu(false);langBtn.focus();return;}
+if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+e.preventDefault();
+var idx=langItems.indexOf(document.activeElement);
+var next=e.key==="ArrowDown"?(idx+1)%langItems.length:(idx-1+langItems.length)%langItems.length;
+langItems[next].focus();
+}
+});
 (function(){
 var stored=null;
 try{stored=localStorage.getItem("kawato-lang");}catch(e){}
